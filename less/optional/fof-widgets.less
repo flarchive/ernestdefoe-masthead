@@ -1,0 +1,80 @@
+// fof/forum-widgets-core: Masthead's widgets in its areas, and its areas on the portal.
+//
+// Compiled only while fof/forum-widgets-core is enabled (extend.php, Extend\Conditional):
+// a forum without it does not carry these rules in every page's stylesheet.
+
+// Inside FoF's host, which draws its own card, Masthead's does not draw a second.
+.MastheadFofWidget .MastheadPosters {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+// fof/forum-widgets-core draws only a small grey title over bare content. In
+// its sections the widget is the same card as on the portal, title and all.
+.MastheadFofWidget {
+  padding: 12px 12px 6px;
+  background: var(--mh-card);
+  border: 1px solid var(--mh-line);
+  border-radius: var(--mh-radius);
+
+  .FofWidgets-Widget-title {
+    margin-bottom: 6px;
+    font-family: var(--mh-heading);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--mh-ink);
+  }
+
+  .FofWidgets-Widget-title-icon {
+    color: var(--mh-accent);
+  }
+
+  // Themes paint FoF's content area as a box of its own; here the card is the box.
+  .FofWidgets-Widget-content {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+// fof/forum-widgets-core's areas on the portal: each widget is a portal card.
+.MastheadFofSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+
+  &--top,
+  &--bottom {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(~"min(280px, 100%)", 1fr));
+    margin: var(--mh-gap) 0;
+  }
+
+  > .FofWidgets-Widget {
+    min-width: 0;
+    padding: 12px 12px 6px;
+    background: var(--mh-card);
+    border: 1px solid var(--mh-line);
+    border-radius: var(--mh-radius);
+    color: var(--mh-ink);
+
+    .FofWidgets-Widget-title {
+      margin-bottom: 6px;
+      font-family: var(--mh-heading);
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.25;
+      text-transform: uppercase;
+      color: var(--mh-ink);
+    }
+
+    .FofWidgets-Widget-title-icon {
+      color: var(--mh-accent);
+    }
+  }
+}
